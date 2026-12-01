@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.5 — dependency refresh, verified against pi 1.6.0 and 1.7.0
+
+2026-12-01. Dependency release: no tool, workflow, or on-disk change.
+
+### Changed
+
+- **`@types/node`** dev dependency 26.6.6 → 26.6.11, and `vitest` 5.1.1 → 5.1.2.
+- **Dev dependency** `@earendil-works/pi-coding-agent` stays at `^1.6.0`, which
+  still resolves to 1.6.0, so 1.6.0 remains the floor; `pnpm typecheck` and all
+  277 vitest cases also pass with 1.7.0 installed. pi 1.7.0's extension API
+  additions are additive, and the kanban tools return plain text, so its
+  `Component.render()` `readonly string[]` change does not reach them.
+
 ## 0.5.4 — built and tested against pi 1.6.0
 
 2026-11-20. Dependency release: no tool, workflow, or on-disk change.
