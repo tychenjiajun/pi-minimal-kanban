@@ -1,6 +1,6 @@
 {
   "name": "pi-minimal-kanban",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "author": "Jiajun Chen <tychenjiajun@live.cn>",
   "type": "module",
   "description": "Minimal file-backed Kanban for Pi agents: project-specific workflows, exclusive task claims, and a /kanban board view.",
@@ -71,11 +71,11 @@
     "typebox": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.6.0",
+    "@earendil-works/pi-coding-agent": "^1.9.0",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
-    "typebox": "^1.4.7"
+    "typebox": "^1.4.8"
   },
   "packageManager": "pnpm@12.6.0"
 }
