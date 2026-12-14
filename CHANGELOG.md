@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.7 — dependency refresh, verified against pi 1.10.0
+
+2026-12-14. Dependency release: no tool, workflow, or on-disk change.
+
+### Changed
+
+- **Dev dependency** `@earendil-works/pi-coding-agent` 1.9.0 → 1.10.0;
+  `pnpm typecheck` and all 277 vitest cases pass against it.
+- **`@types/node`** dev dependency 26.6.11 → 26.6.12, and `typebox`
+  1.4.8 → 1.4.9.
+- Refreshed transitive dependencies and the lockfile.
+
 ## 0.5.6 — dependency refresh, verified against pi 1.9.0
 
 2026-12-10. Dependency release: no tool, workflow, or on-disk change.
