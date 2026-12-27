@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.9 — dependency refresh, verified against pi 1.12.0
+
+2026-12-27. Dependency release: no tool, workflow, or on-disk change.
+
+### Changed
+
+- **Dev dependency** `@earendil-works/pi-coding-agent` 1.11.0 → 1.12.0;
+  `pnpm typecheck` and all 277 vitest cases pass against it.
+- **`typebox`** dev dependency 1.4.10 → 1.4.12.
+- Refreshed transitive dependencies and the lockfile.
+
+### Fixed
+
+- `src/test/concurrency.test.ts`: the lock-queue test asserted on wall-clock
+  elapsed time, which flaked when a loaded machine fired the 30ms delay
+  late. It now checks a release flag set by the holder, so it is
+  deterministic.
+
 ## 0.5.8 — dependency refresh, verified against pi 1.11.0
 
 2026-12-22. Dependency release: no tool, workflow, or on-disk change.

@@ -64,14 +64,17 @@ describe("file lock", () => {
   it("queues in-process callers instead of failing them", async () => {
     const dir = mkdtempSync(join(tmpdir(), "kanban-lock-"));
     const lock = join(dir, ".lock");
+    let holderReleased = false;
     const holder = withBoardLock(lock, async () => {
       await new Promise((resolve) => setTimeout(resolve, 120));
+      holderReleased = true;
     });
     await new Promise((resolve) => setTimeout(resolve, 30));
-    const started = Date.now();
     await withBoardLock(lock, () => undefined);
-    // The second caller waited for the first rather than timing out.
-    expect(Date.now() - started).toBeGreaterThan(60);
+    // The second caller queued and only acquired after the first released
+    // (flag, not wall-clock: a loaded machine fires the 30ms delay late,
+    // which made the elapsed-time assertion flake).
+    expect(holderReleased).toBe(true);
     await holder;
   });
 
